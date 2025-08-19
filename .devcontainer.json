@@ -1,0 +1,21 @@
+{
+    "name": "SAR Full Stack Dev",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "18"
+        }
+    },
+    "postCreateCommand": "apt-get update && apt-get install -y build-essential cmake && pip install -r backend/requirements.txt",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    },
+    "forwardPorts": [8000, 5173],
+    "workspaceFolder": "/workspaces/"
+}
+
