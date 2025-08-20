@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: segmentation_backend
+    volumes:
+      - ./backend/static/idmaps:/app/static/idmaps
+      - ./backend/static/features:/app/static/features
+      - ./backend/static/labels:/app/static/labels
+      - ./backend/static/masks:/app/static/masks
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: segmentation_frontend
+    environment:
+      - VITE_API_TARGET=http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

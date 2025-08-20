@@ -1,0 +1,20 @@
+# compiled/cffi
+*.so
+*.o
+__pycache__/
+*.egg-info/
+
+# Ignore everything in these output folders
+static/idmaps/*
+static/features/*
+static/labels/*
+static/masks/*
+
+# But keep the placeholder .gitkeep file so Docker creates the folders
+!static/idmaps/.gitkeep
+!static/features/.gitkeep
+!static/labels/.gitkeep
+!static/masks/.gitkeep
+
+# Keep your input images
+!static/images/**
